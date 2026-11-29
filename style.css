@@ -195,3 +195,4 @@ h2 em{font-weight:400;text-transform:none;color:var(--fog)}
 .slides img.on{opacity:1;transform:scale(1.09)}
 .hero-bg.slides{filter:saturate(.75) brightness(.6)}
 @media (prefers-reduced-motion:reduce){.slides img{transition:none;transform:none}.slides img.on{transform:none}}
+
