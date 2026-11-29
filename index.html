@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sonya.olsh — фото і відео, Львів</title>
+<meta name="description" content="Документальна зйомка подій і людей: концерти, репортажі, портрети, відео та монтаж. Львів.">
+<meta name="theme-color" content="#0E0D0C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="sonya.olsh — фото і відео, Львів">
+<meta property="og:description" content="Документальна зйомка подій і людей: концерти, репортажі, портрети, відео та монтаж.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a href="#" class="brand">sonya.olsh</a>
+  <nav class="tabs" aria-label="Розділи">
+    <a href="#photo" data-tab="photo" data-i18n="nav.photo">Фото</a>
+    <a href="#video" data-tab="video" data-i18n="nav.video">Відео</a>
+    <a href="#services" data-tab="services" data-i18n="nav.services">Послуги</a>
+    <a href="#contact" data-tab="contact" data-i18n="nav.contact">Контакти</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Мова / Language">
+    <button type="button" data-lang="uk" aria-pressed="true">UA</button><span>/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+  <!-- ГОЛОВНА -->
+  <div class="page" data-page="home">
+    <section class="hero">
+      <div class="hero-bg slides" aria-hidden="true">
+        <img class="on" src="media/vchp/vchp-01.webp" alt="">
+        <img src="media/reportage/reportage-03.webp" alt="" loading="lazy">
+        <img src="media/vchp/vchp-08.webp" alt="" loading="lazy">
+        <img src="media/reportage/reportage-17.webp" alt="" loading="lazy">
+        <img src="media/vchp/vchp-02.webp" alt="" loading="lazy">
+        <img src="media/reportage/reportage-06.webp" alt="" loading="lazy">
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-in">
+        <p class="mono" data-i18n="hero.kicker">Львів · фото · відео · монтаж</p>
+        <h1 data-i18n-html="hero.title">Кожен момент —<br>історія</h1>
+        <p class="lead" data-i18n="hero.lead">Документальна зйомка подій і людей. Без постановки: кіношно, зрозуміло, гарно.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contact" data-i18n="cta.book">Замовити зйомку</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="choose wrap" aria-label="Що подивитися">
+      <a class="door" href="#photo">
+        <img src="media/viy/viy-01-s.webp" alt="" loading="lazy">
+        <span class="door-in"><span class="mono" data-i18n="door.photoK">Концерти · репортаж · портрети</span><b data-i18n="nav.photo">Фото</b></span>
+      </a>
+      <a class="door" href="#video">
+        <img src="media/video/door.webp" alt="" loading="lazy">
+        <span class="door-in"><span class="mono" data-i18n="door.videoK">Ідея · монтаж · зйомка</span><b data-i18n="nav.video">Відео</b></span>
+      </a>
+    </section>
+
+    <section class="about wrap">
+      <p class="mono label" data-i18n="about.label">Про мене</p>
+      <p class="about-text" data-i18n="about.text"></p>
+      <ul class="facts mono">
+        <li><b>5</b> <span data-i18n="about.f1">концертів</span></li>
+        <li><b>2</b> <span data-i18n="about.f2">репортажі для «Далі сам»</span></li>
+        <li><b>20+</b> <span data-i18n="about.f3">змонтованих роликів</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ФОТО -->
+  <div class="page" data-page="photo" hidden>
+    <section class="block wrap">
+      <div class="block-head">
+        <h2 data-i18n="nav.photo">Фото</h2>
+      </div>
+      <div class="subtabs mono" role="tablist">
+        <a href="#photo/concerts" data-sub="concerts" role="tab" data-i18n="sub.concerts">Концерти</a>
+        <a href="#photo/reportage" data-sub="reportage" role="tab" data-i18n="sub.reportage">Репортаж</a>
+        <a href="#photo/portraits" data-sub="portraits" role="tab" data-i18n="sub.portraits">Портрети</a>
+      </div>
+      <div class="subpage" data-subpage="concerts"><p class="sub" data-i18n="concerts.sub"></p><div id="cases"></div></div>
+      <div class="subpage" data-subpage="reportage" hidden><p class="sub" data-i18n="rep.sub"></p><div id="reps"></div></div>
+      <div class="subpage" data-subpage="portraits" hidden><p class="sub" data-i18n="por.sub"></p><div id="pors"></div></div>
+    </section>
+  </div>
+
+  <!-- ВІДЕО -->
+  <div class="page" data-page="video" hidden>
+    <section class="block wrap">
+      <div class="block-head">
+        <h2 data-i18n="nav.video">Відео</h2>
+        <p class="sub" data-i18n="video.sub"></p>
+      </div>
+      <div class="filters mono" role="group" aria-label="Фільтр">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="f.all">Усі</button>
+        <button type="button" class="chip" data-filter="idea" aria-pressed="false" data-i18n="tag.idea">Ідея</button>
+        <button type="button" class="chip" data-filter="edit" aria-pressed="false" data-i18n="tag.edit">Монтаж</button>
+        <button type="button" class="chip" data-filter="camera" aria-pressed="false" data-i18n="tag.camera">Зйомка</button>
+      </div>
+      <div class="vgrid" id="vgrid"></div>
+    </section>
+  </div>
+
+  <!-- ПОСЛУГИ -->
+  <div class="page" data-page="services" hidden>
+    <section class="block wrap">
+      <div class="block-head">
+        <h2 data-i18n="nav.services">Послуги</h2>
+        <p class="sub" data-i18n="svc.sub"></p>
+      </div>
+      <ol class="svc">
+        <li><span class="mono n">01</span><h3 data-i18n="svc.1t"></h3><p data-i18n="svc.1d"></p><a class="mono price" href="#photo/reportage" data-i18n="svc.see">дивитися роботи →</a></li>
+        <li><span class="mono n">02</span><h3 data-i18n="svc.2t"></h3><p data-i18n="svc.2d"></p><a class="mono price" href="#photo/concerts" data-i18n="svc.see">дивитися роботи →</a></li>
+        <li><span class="mono n">03</span><h3 data-i18n="svc.3t"></h3><p data-i18n="svc.3d"></p><a class="mono price" href="#photo/portraits" data-i18n="svc.see">дивитися роботи →</a></li>
+        <li><span class="mono n">04</span><h3 data-i18n="svc.4t"></h3><p data-i18n="svc.4d"></p><a class="mono price" href="#video" data-i18n="svc.see">дивитися роботи →</a></li>
+      </ol>
+      <p class="mono note" data-i18n="svc.price">ціна за запитом</p>
+      <a class="btn" href="#contact" data-i18n="cta.book">Замовити зйомку</a>
+    </section>
+  </div>
+
+  <!-- КОНТАКТИ -->
+  <div class="page" data-page="contact" hidden>
+    <section class="contact wrap">
+      <h2 data-i18n-html="ct.title"></h2>
+      <p class="sub" data-i18n="ct.sub"></p>
+      <div class="ct-links">
+        <a class="btn" href="https://t.me/foto1sonya" target="_blank" rel="noopener">Telegram · @foto1sonya</a>
+        <a class="btn ghost" href="https://www.instagram.com/sonya.olsh/" target="_blank" rel="noopener">Instagram · @sonya.olsh</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot wrap mono">
+  <span>sonya.olsh · <span data-i18n="foot.city">Львів</span></span>
+  <span>© 2026</span>
+</footer>
+
+<div class="lb" id="lb" hidden>
+  <button type="button" class="lb-x mono" aria-label="Закрити">✕</button>
+  <button type="button" class="lb-prev" aria-label="Назад">←</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <button type="button" class="lb-next" aria-label="Далі">→</button>
+  <p class="lb-cap mono" id="lbCap"></p>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
