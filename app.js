@@ -135,20 +135,20 @@
   const vname = v => CN[v.id] || `${t('work')} ${String(D.videos.indexOf(v) + 1).padStart(2, '0')}`;
   function renderVideos() {
     const g = $('#vgrid'); g.innerHTML = '';
-    const items = D.videos.map((v, i) => ({ type: 'video', src: `media/video/${v.id}.mp4`, poster: `media/video/${v.id}.webp`, cap: vname(v) }));
+    const items = D.videos.map((v, i) => ({ type: 'video', src: `video/${v.id}.mp4`, poster: `video/${v.id}.webp`, cap: vname(v) }));
     D.videos.forEach((v, i) => {
       const b = el('button', 'vcard rv'); b.type = 'button'; b.dataset.tags = v.tags.join(' ');
       b.style.setProperty('--ar', `${v.w}/${v.h}`);
       b.dataset.label = vname(v);
       b.setAttribute('aria-label', `${vname(v)}, ${fmt(v.dur)}`);
-      b.innerHTML = `<img loading="lazy" src="media/video/${v.id}.webp" width="${v.w}" height="${v.h}" alt="">
+      b.innerHTML = `<img loading="lazy" src="video/${v.id}.webp" width="${v.w}" height="${v.h}" alt="">
         <span class="play" aria-hidden="true">▶</span>
         <span class="vmeta"><span class="tags">${v.tags.map(x => `<span>${t('tag.' + x)}</span>`).join('')}</span><span class="dur">${fmt(v.dur)}</span></span>`;
       // тихе прев'ю при наведенні
       let pv;
       b.addEventListener('mouseenter', () => {
         if (matchMedia('(hover:none)').matches) return;
-        if (!pv) { pv = el('video', 'pv'); pv.src = `media/video/${v.id}.mp4#t=${Math.min(3, v.dur / 4)}`; pv.muted = true; pv.loop = true; pv.playsInline = true; pv.preload = 'none'; b.append(pv); }
+        if (!pv) { pv = el('video', 'pv'); pv.src = `video/${v.id}.mp4#t=${Math.min(3, v.dur / 4)}`; pv.muted = true; pv.loop = true; pv.playsInline = true; pv.preload = 'none'; b.append(pv); }
         pv.play().then(() => b.classList.add('playing')).catch(() => {});
       });
       b.addEventListener('mouseleave', () => { if (pv) { pv.pause(); b.classList.remove('playing'); } });
@@ -203,12 +203,12 @@
       const body = el('div');
       if (c.film) {
         const f = el('div', 'film rv');
-        f.innerHTML = `<video controls preload="none" playsinline poster="media/video/${c.film}.webp"><source src="media/video/${c.film}.mp4" type="video/mp4"></video>`;
+        f.innerHTML = `<video controls preload="none" playsinline poster="video/${c.film}.webp"><source src="video/${c.film}.mp4" type="video/mp4"></video>`;
         body.append(f);
       }
       if (c.clips) {
         const cl = el('div', 'clips rv');
-        cl.innerHTML = c.clips.map(id => `<video muted loop playsinline autoplay preload="none" poster="media/video/${id}.webp" data-lazy="media/video/${id}.mp4"></video>`).join('');
+        cl.innerHTML = c.clips.map(id => `<video muted loop playsinline autoplay preload="none" poster="video/${id}.webp" data-lazy="video/${id}.mp4"></video>`).join('');
         body.append(cl);
       }
       body.append(photoGrid(c.key, title));
