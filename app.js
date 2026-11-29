@@ -41,7 +41,11 @@
       'r.ruh': 'Екскурсія до ФК «Рух»', 'r.ruhd': 'Від роздягальні до поля і обіду — день дітей у футбольному клубі.',
       'p.street': 'Фотосесія в місті', 'p.streetd': 'Графіті, двори, осіннє світло.',
       'p.more': 'Портрети', 'p.mored': 'Люди і світло з різних зйомок.',
-      'r.rally': 'Мітинг', 'r.rallyd': 'Плакати, натовп і люди, яким не байдуже.',
+      'r.rally': 'Мітинг', 'r.rallyd': 'Плакати, натовп і люди, яким не байдуже.', 'r.rallydate': 'липень 2026',
+      'r.lesson': 'Інтерактивний урок', 'r.lessond': 'Урок для «Далі сам»: діти, завдання й живий інтерес.',
+      'p.candle': 'Портрет зі свічкою', 'p.candled': 'Ліс, сутінки й тепле світло свічки.',
+      'p.garden': 'Історія у кадрах', 'p.gardend': 'Портрет у саду.',
+      'p.dorm': 'Фотосесія в гуртожитку', 'p.dormd': 'Камерна зйомка в синьому світлі.',
       showall: 'Показати всі', close: 'Закрити'
     },
     en: {
@@ -79,7 +83,11 @@
       'r.ruh': 'Field trip to FC Rukh', 'r.ruhd': 'From the locker room to the pitch and lunch — a kids’ day at a football club.',
       'p.street': 'City photo shoot', 'p.streetd': 'Graffiti, courtyards, autumn light.',
       'p.more': 'Portraits', 'p.mored': 'People and light from different shoots.',
-      'r.rally': 'Rally', 'r.rallyd': 'Signs, the crowd and people who care.',
+      'r.rally': 'Rally', 'r.rallyd': 'Signs, the crowd and people who care.', 'r.rallydate': 'July 2026',
+      'r.lesson': 'Interactive lesson', 'r.lessond': 'A lesson for “Dali sam”: kids, tasks and real curiosity.',
+      'p.candle': 'Candle portrait', 'p.candled': 'Forest, dusk and warm candlelight.',
+      'p.garden': 'A story in frames', 'p.gardend': 'A portrait in the garden.',
+      'p.dorm': 'Dorm photo shoot', 'p.dormd': 'An intimate shoot in blue light.',
       showall: 'Show all', close: 'Close'
     }
   };
@@ -97,11 +105,14 @@
   const REPS = [
     { key: 'reportage', name: 'r.factory', date: '11.11.2026', role: ['photo'], client: '«Далі сам»', d: 'r.factoryd' },
     { key: 'fkruh', name: 'r.ruh', date: '17.11.2026', role: ['photo'], client: '«Далі сам»', d: 'r.ruhd' },
-    { key: 'rally', name: 'r.rally', role: ['photo'], d: 'r.rallyd' }
+    { key: 'lesson', name: 'r.lesson', role: ['photo'], client: '«Далі сам»', d: 'r.lessond' },
+    { key: 'rally', name: 'r.rally', date: 'r.rallydate', role: ['photo'], d: 'r.rallyd' }
   ];
   const PORS = [
     { key: 'lightroom', name: 'p.street', date: '20.10.2026', role: ['photo'], d: 'p.streetd' },
-    { key: 'portraits', name: 'p.more', role: ['photo'], d: 'p.mored' }
+    { key: 'candle', name: 'p.candle', role: ['photo'], d: 'p.candled' },
+    { key: 'garden', name: 'p.garden', role: ['photo'], d: 'p.gardend' },
+    { key: 'dorm', name: 'p.dorm', role: ['photo'], d: 'p.dormd' }
   ].filter(c => (D.photos[c.key] || []).length);
 
   /* ---------- лайтбокс ---------- */
@@ -196,7 +207,7 @@
       const art = el('article', 'case');
       const info = el('div', 'case-info rv');
       info.innerHTML = `<span class="mono n">${String(start + i).padStart(2, '0')}</span><h3>${title}</h3>
-        ${c.date ? `<span class="mono">${c.date}${c.place ? ' · ' + c.place : ''}</span>` : ''}
+        ${c.date ? `<span class="mono">${c.date.includes('.') && !/^\d/.test(c.date) ? t(c.date) : c.date}${c.place ? ' · ' + c.place : ''}</span>` : ''}
         ${c.client ? `<span class="mono">${t('client')}: ${c.client}</span>` : ''}
         <span class="mono">${t('role')}: ${c.role.map(t).join(' · ')}</span>
         <p>${t(c.d)}</p>${c.more ? `<a class="mono more" href="#video/concert">${t('c.more')}</a>` : ''}`;
